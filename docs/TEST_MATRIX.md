@@ -39,7 +39,7 @@ Run locally with `pnpm test:e2e` (25 pass) and `pnpm test:unit`. Remote CI: `not
 | PTC-NFR-001, PTC-NFR-002 | 10 pages, light and dark: no sideways scrolling at 320, 360, 768, 1024, 1280 and 1920 px, and no axe WCAG A/AA violations at 360 and 1280 px | **PASS** |
 | PTC-PUB-007 (interim) | Service carries into the form, errors take focus, the WhatsApp message is complete, answers cannot add link parameters | **PASS** |
 | PTC-PUB-009 | Search engines blocked until live, canonical links, unknown pages return 404 | **PASS** |
-| PTC-SEC-001 | Security headers present | **PASS** |
+| PTC-SEC-006 (headers only) | Security headers present | **PASS** |
 | PTC-PUB-001 | Phone menu by keyboard, skip link, saved theme | **PASS** |
 
 Not run: Safari, Firefox, screen readers, 200% zoom, page speed.

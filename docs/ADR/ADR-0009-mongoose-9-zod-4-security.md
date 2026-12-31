@@ -9,7 +9,7 @@ decision_date: "2026-12-31"
 approver: "Owner"
 reason: "The audit of 31 December 2026 found 30 advisories (4 critical, 9 high). Two of the fixes exist only in new major versions."
 source_sections: ["AGENTS.md: §4.3, §11.3", "docs/TRD.md: §2.5"]
-requirement_ids: [PTC-SEC-001, PTC-NFR-011]
+requirement_ids: [PTC-NFR-009, PTC-NFR-011]
 affected_routes_apis_models: ["packages/database", "packages/config", "packages/core"]
 options_and_tradeoffs:
   - "A (chosen): Mongoose 9.13 and Zod 4.6."

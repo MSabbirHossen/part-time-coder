@@ -19,7 +19,7 @@
 | [ADR-0006](ADR-0006-commercial-hosting-environment-strategy.md) | Commercial Hosting, Deployment Separation, and Environment Strategy | `approved` | `approved` (2026-10-14) | PTC-OPS-001, PTC-OPS-002, PTC-OPS-003, PTC-NFR-015 | P00 / G0 |
 | [ADR-0007](ADR-0007-nextjs-16-framework-upgrade.md) | Next.js 16 Framework Security and Support Migration | `approved` | `approved` (2026-10-15) | PTC-GOV-001, PTC-NFR-001, PTC-NFR-011, PTC-NFR-012, PTC-SEC-001 | P00 / G0 |
 | [ADR-0008](ADR-0008-website-first-release.md) | Website-First Public Release | `approved` | `approved` (2026-12-31) | PTC-PUB-001–003, 005, 007–009 | P01, P03 (public part) |
-| [ADR-0009](ADR-0009-mongoose-9-zod-4-security.md) | Mongoose 9 and Zod 4 Security Upgrade | `approved` | `approved` (2026-12-31) | PTC-SEC-001, PTC-NFR-011 | P00 / G0 |
+| [ADR-0009](ADR-0009-mongoose-9-zod-4-security.md) | Mongoose 9 and Zod 4 Security Upgrade | `approved` | `approved` (2026-12-31) | PTC-NFR-009, PTC-NFR-011 | P00 / G0 |
 
 ---
 
