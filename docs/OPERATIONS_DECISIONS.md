@@ -85,7 +85,20 @@ In accordance with ADR-0006 and `docs/HOSTING_FEASIBILITY.md`:
 
 ---
 
-## 7. Owner Financial Checkpoints & Governance Gates
+## 7. Website Packages (31 December 2026)
+
+| Package | Why | Licence |
+|---|---|---|
+| Tailwind CSS 4 | Styling, as set in the TRD | MIT |
+| lucide-react | Icons, as set in the design brief. Kept at 1.96 because 1.98 was under a day old | ISC |
+| @fontsource-variable/inter | Serves Inter from our own site, so visitors make no request to Google | OFL-1.1 |
+| Playwright and axe-core (tests only) | Browser and accessibility tests | Apache-2.0, MPL-2.0 |
+
+shadcn/ui and React Hook Form are not installed yet. The website has one short form and no dialogs, so they wait for the sign-in screens in P02.
+
+---
+
+## 8. Owner Financial Checkpoints & Governance Gates
 
 The following operational actions strictly require explicit Owner authorization:
 

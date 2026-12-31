@@ -14,7 +14,8 @@
     "lint": "eslint .",
     "typecheck": "pnpm --recursive run typecheck",
     "test:unit": "vitest run",
-    "test:integration": "vitest run integration"
+    "test:integration": "vitest run integration",
+    "test:e2e": "pnpm --filter @ptc/web test:e2e"
   },
   "devDependencies": {
     "@typescript-eslint/eslint-plugin": "^8.71.2",
