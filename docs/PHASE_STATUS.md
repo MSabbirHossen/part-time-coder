@@ -16,7 +16,7 @@
 |---|---|---|---|---|---|---|
 | Phase | Gate | Title | Status | Technical Result | Owner Decision | Gating Dependencies |
 |---|---|---|---|---|---|---|
-| **P00** | **G0** | **Discovery, environment, CI and feasibility** | **completed_pending_owner_signoff** | all 10 tasks verified; remote CI verified; 35 tests pass | pending G0 review | Baseline Owner approval |
+| **P00** | **G0** | **Discovery, environment, CI and feasibility** | **completed_pending_owner_signoff** | all 10 tasks verified; remote CI verified through `2947efb`; 37 tests pass locally | pending G0 review | Baseline Owner approval |
 | P01 | G1 | Design system, shells & interaction foundation | not_started | not_run | pending | G0 approval |
 | P02 | G2 | Firebase sessions, scoped authorization & client isolation | not_started | not_run | pending | G0, G1 approval |
 | P03 | G3 | Public website, product catalog, CMS & media | not_started | not_run | pending | G1, G2 approval |
@@ -146,12 +146,14 @@ changes:
     - 6b6296f (docs: establish master evidence registry and operations decisions)
     - c23fa4d (IMP-00-09 provider registry)
     - 2947efb (IMP-00-10 security baseline)
+    - b51ffab (IMP-00-03 fix: bundle worker so it starts under Node)
+    - 15cc658 (IMP-00-03 fix: worker stays up until signalled; startup test)
   pull_requests: []
   migrations: []
 checks:
   lint: {status: pass, evidence: "ESLint passed with zero errors/warnings across all packages (eslint .)"}
   typecheck: {status: pass, evidence: "pnpm typecheck passed across 8 workspace packages in strict mode"}
-  unit: {status: pass, evidence: "23 unit tests passing in packages/config/src/env.test.ts (IMP-AT-011)"}
+  unit: {status: pass, evidence: "23 unit tests passing in packages/config/src/env.test.ts (IMP-AT-011); 2 worker startup tests in apps/worker/src/main.test.ts"}
   integration: {status: pass, evidence: "12 database integration tests passing against in-memory replica set (IMP-AT-014); GET /api/v1/health responds 200 OK"}
   build: {status: pass, evidence: "Next.js 16.4.1 Turbopack and @ptc/worker compile clean"}
   e2e: {status: not_run, evidence: null}
