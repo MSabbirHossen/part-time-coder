@@ -33,7 +33,7 @@ export const serverEnvSchema = z
     SESSION_COOKIE_SECURE: z
       .string()
       .transform((val) => val === 'true')
-      .default('false'),
+      .default(false),
 
     // Firebase Admin (Server-side identity verification)
     FIREBASE_PROJECT_ID: z.string().min(1),
@@ -80,7 +80,7 @@ export const serverEnvSchema = z
       !data.FIREBASE_PRIVATE_KEY.includes('-----END PRIVATE KEY-----')
     ) {
       ctx.addIssue({
-        code: z.ZodIssueCode.custom,
+        code: 'custom',
         message: 'FIREBASE_PRIVATE_KEY must contain valid PEM headers (-----BEGIN PRIVATE KEY----- / -----END PRIVATE KEY-----)',
         path: ['FIREBASE_PRIVATE_KEY'],
       });
@@ -90,41 +90,41 @@ export const serverEnvSchema = z
     if (data.APP_ENV === 'production') {
       if (!data.PUBLIC_APP_URL.startsWith('https://')) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'PUBLIC_APP_URL must use https:// in production',
           path: ['PUBLIC_APP_URL'],
         });
       }
       if (data.MONGODB_URI.includes('localhost') || data.MONGODB_URI.includes('127.0.0.1')) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'MONGODB_URI cannot point to localhost in production',
           path: ['MONGODB_URI'],
         });
       }
       if (isPlaceholder(data.MONGODB_URI)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'MONGODB_URI cannot contain placeholder values in production',
           path: ['MONGODB_URI'],
         });
       }
       if (!data.SESSION_COOKIE_SECURE) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'SESSION_COOKIE_SECURE must be true in production',
           path: ['SESSION_COOKIE_SECURE'],
         });
       }
       if (!data.INTEGRATION_ENCRYPTION_KEY) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'INTEGRATION_ENCRYPTION_KEY is required in production for OAuth token encryption',
           path: ['INTEGRATION_ENCRYPTION_KEY'],
         });
       } else if (isPlaceholder(data.INTEGRATION_ENCRYPTION_KEY)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'INTEGRATION_ENCRYPTION_KEY cannot contain insecure placeholder values in production',
           path: ['INTEGRATION_ENCRYPTION_KEY'],
         });
@@ -133,21 +133,21 @@ export const serverEnvSchema = z
       // Rejection of placeholder credentials in production
       if (isPlaceholder(data.SESSION_SECRET)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'SESSION_SECRET cannot contain placeholder values in production',
           path: ['SESSION_SECRET'],
         });
       }
       if (isPlaceholder(data.FIREBASE_PRIVATE_KEY)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'FIREBASE_PRIVATE_KEY cannot contain placeholder values in production',
           path: ['FIREBASE_PRIVATE_KEY'],
         });
       }
       if (isPlaceholder(data.FIREBASE_CLIENT_EMAIL)) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'FIREBASE_CLIENT_EMAIL cannot contain placeholder values in production',
           path: ['FIREBASE_CLIENT_EMAIL'],
         });
@@ -158,21 +158,21 @@ export const serverEnvSchema = z
     if (data.ENABLE_CLOUDINARY) {
       if (!data.CLOUDINARY_CLOUD_NAME) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'CLOUDINARY_CLOUD_NAME is required when ENABLE_CLOUDINARY is true',
           path: ['CLOUDINARY_CLOUD_NAME'],
         });
       }
       if (!data.CLOUDINARY_API_KEY) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'CLOUDINARY_API_KEY is required when ENABLE_CLOUDINARY is true',
           path: ['CLOUDINARY_API_KEY'],
         });
       }
       if (!data.CLOUDINARY_API_SECRET) {
         ctx.addIssue({
-          code: z.ZodIssueCode.custom,
+          code: 'custom',
           message: 'CLOUDINARY_API_SECRET is required when ENABLE_CLOUDINARY is true',
           path: ['CLOUDINARY_API_SECRET'],
         });
