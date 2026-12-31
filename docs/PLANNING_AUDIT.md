@@ -22,6 +22,7 @@ The architecture and scope are sound for the full platform. The order was the ma
 | 9 | Medium | No G0 report in `docs/RELEASES/`, and no `docs/RUNBOOKS/` | Open: G0 report due at sign-off |
 | 10 | Low | Tracker links point to a Windows drive (`file:///f:/...`) and fail everywhere else | Fixed |
 | 11 | Low | The README is only a title | Fixed |
+| 12 | Medium | `APP_CONFIG` left out SAR, although DEC-012 requires SAR, BDT and USD | Fixed |
 
 ## Order of work
 

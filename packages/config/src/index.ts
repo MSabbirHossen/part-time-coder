@@ -9,7 +9,7 @@ export const APP_CONFIG = {
   defaultLocale: 'en',
   supportedLocales: ['en', 'bn'] as const,
   defaultCurrency: 'USD',
-  supportedCurrencies: ['USD', 'BDT'] as const,
+  supportedCurrencies: ['SAR', 'BDT', 'USD'] as const,
   apiVersion: 'v1',
   apiPrefix: '/api/v1',
 } as const;
