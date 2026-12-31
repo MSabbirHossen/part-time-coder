@@ -18,11 +18,13 @@ flowchart TD
     Trigger --> Integration[3. DB Integration Tests]
     Trigger --> Build[4. Production Builds]
     Trigger --> Security[5. Security & Secret Audits]
+    Trigger --> E2E[6. Website Browser Tests]
 
     Quality -->|Pass| QualityGate[Zero Lint / Type Errors]
-    Unit -->|Pass| UnitGate[23 Environment Tests Passing]
+    Unit -->|Pass| UnitGate[All Unit Tests Passing]
     Integration -->|Pass| DBGate[12 Replica Set Invariant Tests]
     Build -->|Pass| BuildGate[Web & Worker Artifacts Compiled]
+    E2E -->|Pass| E2EGate[Pages, Themes, Widths & Accessibility]
     Security -->|Pass| SecGate[Gitleaks v3 Clean & 0 High CVEs]
 ```
 
@@ -33,9 +35,10 @@ flowchart TD
 | Job Name | Identifier | Key Commands | Criteria for Pass |
 |---|---|---|---|
 | **Code Quality & Type Safety** | `quality` | `pnpm lint`<br>`pnpm typecheck` | 0 ESLint warnings/errors; `tsc --noEmit` clean in strict mode across all 8 workspace packages |
-| **Unit & Regression Tests** | `test-unit` | `pnpm test:unit` | All 23 unit tests in `packages/config` pass |
+| **Unit & Regression Tests** | `test-unit` | `pnpm test:unit` | All unit tests pass |
 | **Database Integration Tests** | `test-integration` | `pnpm test:integration` | All 12 integration tests pass against an in-memory replica set (ACID transactions, compound unique indexes, client isolation) |
-| **Production Builds** | `build` | `pnpm build` | `@ptc/worker` builds via `tsc`; `@ptc/web` builds via Next.js 16 (Turbopack) |
+| **Production Builds** | `build` | `pnpm build` | `@ptc/worker` is typechecked and bundled; `@ptc/web` builds via Next.js 16 (Turbopack) |
+| **Website Browser & Accessibility Tests** | `test-e2e` | `pnpm test:e2e` | Every public page passes at 320 to 1920 px in both themes, with no axe WCAG A/AA violations |
 | **Security & Secret Audits** | `security` | `gitleaks-action@v3`<br>`pnpm audit --audit-level=high`<br>`git diff --exit-code pnpm-lock.yaml` | Zero secret leaks in commit history; zero high/critical vulnerabilities; lockfile clean and intact |
 
 ---
@@ -71,6 +74,7 @@ pnpm lint
 # 2. Automated test suites
 pnpm test:unit
 pnpm test:integration
+pnpm test:e2e   # needs Google Chrome installed
 
 # 3. Production compilation
 pnpm build
