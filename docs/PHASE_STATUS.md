@@ -4,8 +4,8 @@
 > **Version:** 1.0.0  
 > **Current Phase:** P00 — Discovery, Environment, CI and Feasibility  
 > **Current Gate:** G0  
-> **Last Updated:** 14 October 2026  
-> **Active Branch:** `feat/p00-foundation`  
+> **Last Updated:** 31 December 2026  
+> **Active Branch:** `fix/p00-dependency-security`  
 > **Governing Policy:** `AGENTS.md` & `docs/IMPLEMENTATION_PLAN.md`
 
 ---
@@ -17,9 +17,9 @@
 | Phase | Gate | Title | Status | Technical Result | Owner Decision | Gating Dependencies |
 |---|---|---|---|---|---|---|
 | **P00** | **G0** | **Discovery, environment, CI and feasibility** | **completed_pending_owner_signoff** | all 10 tasks verified; remote CI verified through `2947efb`; 37 tests pass locally | pending G0 review | Baseline Owner approval |
-| P01 | G1 | Design system, shells & interaction foundation | not_started | not_run | pending | G0 approval |
+| P01 | G1 | Design system, shells & interaction foundation | in_progress (public part, ADR-0008) | local checks pass; remote CI not run | pending | G0 approval |
 | P02 | G2 | Firebase sessions, scoped authorization & client isolation | not_started | not_run | pending | G0, G1 approval |
-| P03 | G3 | Public website, product catalog, CMS & media | not_started | not_run | pending | G1, G2 approval |
+| P03 | G3 | Public website, product catalog, CMS & media | in_progress (public part, ADR-0008) | local checks pass; remote CI not run | pending | G1, G2 approval |
 | P04 | G4 | CRM, pipeline, quotations & lead conversion | not_started | not_run | pending | G2, G3 forms |
 | P05 | G5 | Projects, employees & internal delivery | not_started | not_run | pending | G2, G4 client model |
 | P06 | G6 | Client portal, scoped collaboration & acceptance | not_started | not_run | pending | G2, G5 approval |
@@ -48,6 +48,28 @@
 | `IMP-00-08` | PTC-GOV-004, PTC-GOV-005 | Execution registry & test matrix | `verified` | [docs/PHASE_STATUS.md](PHASE_STATUS.md), [docs/TEST_MATRIX.md](TEST_MATRIX.md), [docs/OPERATIONS_DECISIONS.md](OPERATIONS_DECISIONS.md) | `6b6296f` |
 | `IMP-00-09` | PTC-INT-001–005 | Identity & provider register | `verified` | [docs/PROVIDER_REGISTRY.md](PROVIDER_REGISTRY.md) (10 providers: Firebase, Atlas, Cloudinary, Resend, 6 social targets) | `c23fa4d` |
 | `IMP-00-10` | PTC-SEC-001–011, PTC-NFR-004–007, PTC-NFR-009–010 | Security baseline & threat model | `verified` | [docs/SECURITY_BASELINE.md](SECURITY_BASELINE.md) (STRIDE threat model across 11 domains, master risk matrix, verified commands) | `2947efb` |
+
+---
+
+## 2a. Website-First Work (ADR-0008), 31 December 2026
+
+G0 sign-off is still pending. The Owner instructed the build to continue on 31 December 2026; that is not a gate approval.
+Local evidence at `1895a3d`: typecheck, lint, build and `pnpm audit` clean; 34 unit, 12 integration and 25 browser tests pass. Remote CI: `not_run` (branch not pushed).
+
+| Task ID | Status | Done | Remaining |
+|---|---|---|---|
+| `IMP-01-01` | `in_progress` | Provisional light and dark tokens | Owner approval of colours, type and wordmark |
+| `IMP-01-02` | `in_progress` | Buttons, links, fields, validation | Dialogs, tabs, tables, toasts (P02) |
+| `IMP-01-03` | `implemented` | Header, footer, phone menu | Owner review |
+| `IMP-01-05` | `in_progress` | Not-found, error, validation, no-contact states | Signed-in states (P02) |
+| `IMP-01-06` | `in_progress` | Text kept in one file, saved theme, reduced motion | Bangla |
+| `IMP-03-01` | `implemented` | Home, services, about, contact | Owner approval of the text |
+| `IMP-03-02` | `implemented` | Service pages and owned products | Product detail pages |
+| `IMP-03-06` | `in_progress` | Interim WhatsApp or email form, nothing stored | Stored enquiries, rate limits (P04) |
+| `IMP-03-07` | `in_progress` | Metadata, canonical links, robots, sitemap | Social preview image, speed measurement |
+| `IMP-03-09` | `in_progress` | Automated accessibility checks in Chrome | Safari, Firefox and a screen reader |
+
+`IMP-01-04`, `IMP-01-07`, `IMP-01-08`, `IMP-03-03`, `IMP-03-04`, `IMP-03-05` and `IMP-03-08`: `not_started`.
 
 ---
 
