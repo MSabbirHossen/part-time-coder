@@ -38,16 +38,16 @@
 
 | Task ID | Requirement IDs | Description | Status | Evidence / Artifacts | Commit SHA |
 |---|---|---|---|---|---|
-| `IMP-00-01` | PTC-GOV-001, PTC-OPS-001 | Repository baseline audit | `verified` | [docs/AUDIT.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/AUDIT.md) | `f9e9680` |
-| `IMP-00-02` | PTC-GOV-001, PTC-GOV-002, PTC-GOV-004, PTC-ORG-001–006, PTC-IAM-001–010, PTC-SOC-004–005, PTC-OPS-001–004, PTC-NFR-001–002, PTC-NFR-007, PTC-NFR-011–012, PTC-NFR-015 | Architecture ADR confirmation | `verified` | [docs/ADR/](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/ADR/) (ADR-0001 through ADR-0006 approved) | `058883d`, `dd237c4` |
+| `IMP-00-01` | PTC-GOV-001, PTC-OPS-001 | Repository baseline audit | `verified` | [docs/AUDIT.md](AUDIT.md) | `f9e9680` |
+| `IMP-00-02` | PTC-GOV-001, PTC-GOV-002, PTC-GOV-004, PTC-ORG-001–006, PTC-IAM-001–010, PTC-SOC-004–005, PTC-OPS-001–004, PTC-NFR-001–002, PTC-NFR-007, PTC-NFR-011–012, PTC-NFR-015 | Architecture ADR confirmation | `verified` | [docs/ADR/](ADR) (ADR-0001 through ADR-0006 approved) | `058883d`, `dd237c4` |
 | `IMP-00-03` | PTC-GOV-004, PTC-NFR-011 | pnpm workspace initialization | `verified` | Clean install, strict typecheck, lint, and production builds (`apps/web`, `apps/worker`) | `614e136` |
 | `IMP-00-04` | PTC-OPS-002, PTC-OPS-003 | Environment contract & secrets | `verified` | Typed Zod schemas (`packages/config/src/env.ts`), .env.example, 23 unit tests passing | `25cd4c0`, `f4b3336` |
 | `IMP-00-05` | PTC-OPS-001, PTC-NFR-011 | GitHub Actions CI workflows | `verified` | [Run 38652937037](https://github.com/MSabbirHossen/part-time-coder/actions/runs/38652937037) (5/5 jobs passed: Quality, Unit, DB Integration 12/12, Build, Security; REMOTE_CI_STATUS: VERIFIED) | `59c4119` |
-| `IMP-00-06` | PTC-DATA-001, PTC-DATA-002 | Disposable DB test fixtures | `verified` | [packages/database/src/database.integration.test.ts](file:///f:/Code%20Practice/AI-Projects/part-time-coder/packages/database/src/database.integration.test.ts) (12 integration tests: replica set, transactions, compound unique indexes, isolation) | `357ed4d` |
-| `IMP-00-07` | PTC-OPS-001, PTC-NFR-015 | Commercial hosting assessment | `verified` | [docs/HOSTING_FEASIBILITY.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/HOSTING_FEASIBILITY.md) (10 dimensions, verified pricing, Render preferred, Hetzner fallback) | `bbfe357` |
-| `IMP-00-08` | PTC-GOV-004, PTC-GOV-005 | Execution registry & test matrix | `verified` | [docs/PHASE_STATUS.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/PHASE_STATUS.md), [docs/TEST_MATRIX.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/TEST_MATRIX.md), [docs/OPERATIONS_DECISIONS.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/OPERATIONS_DECISIONS.md) | `6b6296f` |
-| `IMP-00-09` | PTC-INT-001–005 | Identity & provider register | `verified` | [docs/PROVIDER_REGISTRY.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/PROVIDER_REGISTRY.md) (10 providers: Firebase, Atlas, Cloudinary, Resend, 6 social targets) | `c23fa4d` |
-| `IMP-00-10` | PTC-SEC-001–011, PTC-NFR-004–007, PTC-NFR-009–010 | Security baseline & threat model | `verified` | [docs/SECURITY_BASELINE.md](file:///f:/Code%20Practice/AI-Projects/part-time-coder/docs/SECURITY_BASELINE.md) (STRIDE threat model across 11 domains, master risk matrix, verified commands) | `2947efb` |
+| `IMP-00-06` | PTC-DATA-001, PTC-DATA-002 | Disposable DB test fixtures | `verified` | [packages/database/src/database.integration.test.ts](../packages/database/src/database.integration.test.ts) (12 integration tests: replica set, transactions, compound unique indexes, isolation) | `357ed4d` |
+| `IMP-00-07` | PTC-OPS-001, PTC-NFR-015 | Commercial hosting assessment | `verified` | [docs/HOSTING_FEASIBILITY.md](HOSTING_FEASIBILITY.md) (10 dimensions, verified pricing, Render preferred, Hetzner fallback) | `bbfe357` |
+| `IMP-00-08` | PTC-GOV-004, PTC-GOV-005 | Execution registry & test matrix | `verified` | [docs/PHASE_STATUS.md](PHASE_STATUS.md), [docs/TEST_MATRIX.md](TEST_MATRIX.md), [docs/OPERATIONS_DECISIONS.md](OPERATIONS_DECISIONS.md) | `6b6296f` |
+| `IMP-00-09` | PTC-INT-001–005 | Identity & provider register | `verified` | [docs/PROVIDER_REGISTRY.md](PROVIDER_REGISTRY.md) (10 providers: Firebase, Atlas, Cloudinary, Resend, 6 social targets) | `c23fa4d` |
+| `IMP-00-10` | PTC-SEC-001–011, PTC-NFR-004–007, PTC-NFR-009–010 | Security baseline & threat model | `verified` | [docs/SECURITY_BASELINE.md](SECURITY_BASELINE.md) (STRIDE threat model across 11 domains, master risk matrix, verified commands) | `2947efb` |
 
 ---
 

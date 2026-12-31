@@ -2,7 +2,7 @@
 
 > **Document ID:** PTC-CI-README-001  
 > **Status:** Active CI/CD Contract  
-> **Workflow Path:** [`.github/workflows/ci.yml`](file:///f:/Code%20Practice/AI-Projects/part-time-coder/.github/workflows/ci.yml)  
+> **Workflow Path:** [`.github/workflows/ci.yml`](workflows/ci.yml)  
 > **Governing Policy:** `AGENTS.md` Section 12 & `docs/TRD.md` Section 8
 
 ---
