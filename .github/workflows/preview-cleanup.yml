@@ -1,0 +1,57 @@
+name: Remove previews of deleted branches
+
+# Vercel keeps a branch's previews after the branch is deleted, so this removes them.
+# Needs the repository secret VERCEL_TOKEN. Production deployments are never touched.
+on:
+  delete:
+  workflow_dispatch:
+    inputs:
+      branch:
+        description: Branch whose previews should be removed
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  cleanup:
+    name: Remove Vercel previews
+    if: github.event_name == 'workflow_dispatch' || github.event.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Delete the preview deployments of the branch
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          VERCEL_TEAM: sabb1rhossen
+          VERCEL_PROJECT: part-time-coder
+          BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.event.ref }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: |
+          set -euo pipefail
+          if [ -z "$BRANCH" ] || [ "$BRANCH" = "$DEFAULT_BRANCH" ]; then
+            echo "::error::Refusing to remove deployments of '$BRANCH'."
+            exit 1
+          fi
+          if [ -z "$VERCEL_TOKEN" ]; then
+            echo "::warning::VERCEL_TOKEN is not set, so no previews were removed."
+            exit 0
+          fi
+          api() { curl --fail-with-body --silent --show-error --max-time 30 -H "Authorization: Bearer $VERCEL_TOKEN" "$@"; }
+
+          removed=0
+          for _ in 1 2 3 4 5; do
+            ids=$(api --get "https://api.vercel.com/v6/deployments" \
+              --data-urlencode "slug=$VERCEL_TEAM" \
+              --data-urlencode "projectId=$VERCEL_PROJECT" \
+              --data-urlencode "branch=$BRANCH" \
+              --data-urlencode "limit=100" \
+              | jq -r --arg branch "$BRANCH" '.deployments[]
+                  | select(.target != "production" and .meta.githubCommitRef == $branch) | .uid')
+            [ -n "$ids" ] || break
+            for id in $ids; do
+              api -X DELETE "https://api.vercel.com/v13/deployments/$id?slug=$VERCEL_TEAM" > /dev/null
+              removed=$((removed + 1))
+            done
+          done
+          echo "Removed $removed preview deployment(s)."

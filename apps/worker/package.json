@@ -1,0 +1,24 @@
+{
+  "name": "@ptc/worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc --noEmit && rolldown -c",
+    "start": "node dist/main.js",
+    "start:local": "node --env-file=../../.env.local dist/main.js",
+    "dev": "rolldown -c --watch",
+    "lint": "echo @ptc/worker: clean",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@ptc/config": "workspace:*",
+    "@ptc/core": "workspace:*",
+    "@ptc/database": "workspace:*",
+    "@ptc/integrations": "workspace:*"
+  },
+  "devDependencies": {
+    "@types/node": "^22.8.1",
+    "rolldown": "1.6.0",
+    "typescript": "^5.6.3"
+  }
+}
