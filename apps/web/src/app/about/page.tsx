@@ -15,7 +15,7 @@ export default function AboutPage() {
             <p key={paragraph}>{paragraph}</p>
           ))}
           <p>
-            <a href="https://msabbirhossen.github.io/" className="font-semibold text-link underline underline-offset-4">
+            <a href="https://sabb1rhossen.com/" className="font-semibold text-link underline underline-offset-4">
               {en.about.founder}
             </a>
           </p>
