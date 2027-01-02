@@ -61,6 +61,14 @@ In accordance with ADR-0006 and `docs/HOSTING_FEASIBILITY.md`:
 - **Deployment Strategy:** Docker Compose with isolated containers for `@ptc/web`, `@ptc/worker`, and Caddy SSL reverse proxy.
 - **Base Projected Cost:** **~$4.15–$15.00 / month**.
 
+### 4.3 Branch Previews for Review Only — Vercel (2 January 2027)
+
+At the Owner's request, the repository is connected to the Vercel project `part-time-coder` (root directory `apps/web`, Hobby plan). Each pushed branch gets its own preview, and previews require a Vercel login.
+
+- This is not the production host. The Hobby plan is for non-commercial use (ADR-0006), and the production choice stays open until G13.
+- `main` deploys to the public address `part-time-coder.vercel.app`. Merging the website into `main` would publish it there, so settle hosting or turn off that deployment before merging.
+- No secrets or environment variables are set in the project.
+
 ---
 
 ## 5. Background Worker & Durable Job Policies (`PTC-OPS-004`, `PTC-NFR-007`)
