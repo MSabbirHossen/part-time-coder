@@ -61,12 +61,13 @@ In accordance with ADR-0006 and `docs/HOSTING_FEASIBILITY.md`:
 - **Deployment Strategy:** Docker Compose with isolated containers for `@ptc/web`, `@ptc/worker`, and Caddy SSL reverse proxy.
 - **Base Projected Cost:** **~$4.15–$15.00 / month**.
 
-### 4.3 Branch Previews for Review Only — Vercel (2 January 2027)
+### 4.3 Website on Vercel (2 January 2027)
 
-At the Owner's request, the repository is connected to the Vercel project `part-time-coder` (root directory `apps/web`, Hobby plan). Each pushed branch gets its own preview, and previews require a Vercel login.
+At the Owner's request, the repository is connected to the Vercel project `part-time-coder` (root directory `apps/web`, Hobby plan).
 
-- This is not the production host. The Hobby plan is for non-commercial use (ADR-0006), and the production choice stays open until G13.
-- `main` deploys to the public address `part-time-coder.vercel.app`. Merging the website into `main` would publish it there, so settle hosting or turn off that deployment before merging.
+- **Main:** the Owner decided on 2 January 2027 to merge the website and deploy it from `main` to the public address `part-time-coder.vercel.app`. The site stays `noindex` until `NEXT_PUBLIC_SITE_LIVE=true`.
+- **Pull requests:** each branch gets a preview that requires a Vercel login. Once its branch is deleted, the preview should be removed.
+- **Open risk:** the Hobby plan is for non-commercial use (ADR-0006). Move to a paid plan or another host before the site is used for business. This deployment does not approve G0 or G13.
 - No secrets or environment variables are set in the project.
 
 ---
