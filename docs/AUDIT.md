@@ -37,7 +37,7 @@ This repository audit establishes the verified physical and technical baseline o
 |---|---|
 | Active Branch | `main` |
 | Upstream Tracking | `origin/main` |
-| Remote URL | `https://github.com/MSabbirHossen/part-time-coder.git` |
+| Remote URL | `https://github.com/sabb1rhossen/part-time-coder.git` |
 | Latest Commit SHA | `52705f322a18494d2c519dfd6cf1eb37d9e6be9a` |
 | Commit Subject | `first commit` |
 | Staged / Committed Files | `README.md` (initial commit) |

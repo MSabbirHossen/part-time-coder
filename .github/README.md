@@ -48,7 +48,7 @@ flowchart TD
 - **Scanner Version:** `gitleaks/gitleaks-action` pinned to immutable commit SHA `e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e` (`v3.0.0`).
 - **Runtime:** Migrated from legacy Node 20 to Node 24 runtime to guarantee forward compatibility with GitHub-hosted runners.
 - **Scanning Scope:** Configured with `fetch-depth: 0` to scan the full Git commit history across branches.
-- **Licensing Compliance:** Free for personal user accounts and open source repositories (`MSabbirHossen/part-time-coder`). Commercial organizational accounts require `GITLEAKS_LICENSE` secret if configured under organization ownership.
+- **Licensing Compliance:** Free for personal user accounts and open source repositories (`sabb1rhossen/part-time-coder`). Commercial organizational accounts require `GITLEAKS_LICENSE` secret if configured under organization ownership.
 - **Least-Privilege Permissions:** Global workflow permission is locked to `permissions: contents: read`. PR comment posting and artifact uploads are disabled to eliminate privilege-escalation vectors on untrusted pull requests.
 
 ---
