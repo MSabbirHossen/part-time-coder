@@ -66,7 +66,7 @@ In accordance with ADR-0006 and `docs/HOSTING_FEASIBILITY.md`:
 At the Owner's request, the repository is connected to the Vercel project `part-time-coder` (root directory `apps/web`, Hobby plan).
 
 - **Main:** the Owner decided on 2 January 2027 to merge the website and deploy it from `main` to the public address `part-time-coder.vercel.app`. The site stays `noindex` until `NEXT_PUBLIC_SITE_LIVE=true`.
-- **Pull requests:** each branch gets a preview that requires a Vercel login. Once its branch is deleted, the preview should be removed.
+- **Pull requests:** each branch gets a preview that requires a Vercel login. When the branch is deleted, `.github/workflows/preview-cleanup.yml` removes its previews. That needs the Owner to add the repository secret `VERCEL_TOKEN`.
 - **Open risk:** the Hobby plan is for non-commercial use (ADR-0006). Move to a paid plan or another host before the site is used for business. This deployment does not approve G0 or G13.
 - No secrets or environment variables are set in the project.
 

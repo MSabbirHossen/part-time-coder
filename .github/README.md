@@ -43,6 +43,12 @@ flowchart TD
 
 ---
 
+### Preview cleanup (not a quality gate)
+
+[`preview-cleanup.yml`](workflows/preview-cleanup.yml) runs when a branch is deleted and removes that branch's Vercel previews. It can also be started by hand for one branch. It needs the repository secret `VERCEL_TOKEN`; without it, the run shows a warning and removes nothing.
+
+---
+
 ## 3. Secret Scanner Compatibility & Licensing
 
 - **Scanner Version:** `gitleaks/gitleaks-action` pinned to immutable commit SHA `e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e` (`v3.0.0`).
